@@ -10,6 +10,7 @@ PRESENTATION_IMAGES = {
     "docs/presentation/heat-shelter-need-score.png",
     "docs/presentation/heat-shelter-haeundae-result.png",
     "docs/presentation/heat-shelter-gangseo-result.png",
+    "docs/presentation/heat-shelter-facility-review.png",
 }
 ALLOWED_FILES = {"README.md", ".gitattributes", ".gitignore", "requirements.txt", "LICENSE", PRESENTATION_FILE, *PRESENTATION_IMAGES}
 ALLOWED_PREFIXES = ("src/", "scripts/", "docs/public/")
