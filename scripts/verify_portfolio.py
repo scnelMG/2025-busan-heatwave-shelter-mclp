@@ -4,9 +4,11 @@ import re
 import subprocess
 from pathlib import Path
 
-ALLOWED_FILES = {"README.md", ".gitignore", "requirements.txt", "LICENSE"}
+PRESENTATION_FILE = "docs/presentation/team-thevera-final-presentation.pdf"
+ALLOWED_FILES = {"README.md", ".gitattributes", ".gitignore", "requirements.txt", "LICENSE", PRESENTATION_FILE}
 ALLOWED_PREFIXES = ("src/", "scripts/", "docs/public/")
 MAX_PUBLIC_BYTES = 2 * 1024 * 1024
+MAX_PRESENTATION_BYTES = 50 * 1024 * 1024
 SECRET_PATTERN = re.compile(r"(?i)(api[_-]?key|client[_-]?secret|password|passwd|private[_-]?key|authorization)\s*[:=]")
 
 
@@ -20,14 +22,18 @@ def is_allowed(path: Path) -> bool:
     return normalized in ALLOWED_FILES or normalized.startswith(ALLOWED_PREFIXES)
 
 
+def max_bytes(path: Path) -> int:
+    return MAX_PRESENTATION_BYTES if path.as_posix() == PRESENTATION_FILE else MAX_PUBLIC_BYTES
+
+
 def main() -> None:
     failures: list[str] = []
     for path in public_candidates():
         if not is_allowed(path):
             failures.append(f"공개 허용 경로 밖의 파일: {path}")
             continue
-        if path.stat().st_size > MAX_PUBLIC_BYTES:
-            failures.append(f"공개 파일 크기 초과(2MB): {path}")
+        if path.stat().st_size > max_bytes(path):
+            failures.append(f"공개 파일 크기 초과({max_bytes(path) // (1024 * 1024)}MB): {path}")
             continue
         if path.suffix.lower() in {".py", ".md", ".txt", ".yml", ".yaml", ".json"}:
             try:
