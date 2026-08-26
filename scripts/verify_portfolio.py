@@ -5,7 +5,13 @@ import subprocess
 from pathlib import Path
 
 PRESENTATION_FILE = "docs/presentation/team-thevera-final-presentation.pdf"
-ALLOWED_FILES = {"README.md", ".gitattributes", ".gitignore", "requirements.txt", "LICENSE", PRESENTATION_FILE}
+PRESENTATION_IMAGES = {
+    "docs/presentation/heat-shelter-candidate-grid.png",
+    "docs/presentation/heat-shelter-need-score.png",
+    "docs/presentation/heat-shelter-haeundae-result.png",
+    "docs/presentation/heat-shelter-gangseo-result.png",
+}
+ALLOWED_FILES = {"README.md", ".gitattributes", ".gitignore", "requirements.txt", "LICENSE", PRESENTATION_FILE, *PRESENTATION_IMAGES}
 ALLOWED_PREFIXES = ("src/", "scripts/", "docs/public/")
 MAX_PUBLIC_BYTES = 2 * 1024 * 1024
 MAX_PRESENTATION_BYTES = 50 * 1024 * 1024
